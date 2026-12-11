@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-   <TargetFramework>net10.0</TargetFramework>
+   <TargetFramework>net11.0</TargetFramework>
 	<UseMaui>true</UseMaui>
 	<RootNamespace>Tests</RootNamespace>
 	<ImplicitUsings>disable</ImplicitUsings>
@@ -18,8 +18,7 @@
 	</PackageReference>
 	<PackageReference Include="NUnit3TestAdapter" Version="6.2.0" />
 	<PackageReference Include="NunitXml.TestLogger" Version="3.0.131" />
-    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.40"/>
-    <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.40"/>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20"/>
   </ItemGroup>
   <ItemGroup>
 	<ProjectReference Include="..\QuickTest\QuickTest.csproj" />

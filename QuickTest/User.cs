@@ -21,7 +21,7 @@ namespace QuickTest
             (app as IApplication).CreateWindow(null);
 
 
-            // Install alert interception for .NET MAUI 10
+            // Install alert interception using .NET MAUI 11's public IAlertManager API
             InstallAlertInterception();
 
             WireNavigation();
@@ -35,45 +35,12 @@ namespace QuickTest
                 throw new InvalidOperationException("Window was not created");
             }
 
-            // Inject immediately - in headless tests there's no platform handler
-            // So AlertManager.Subscribe() won't create a subscription anyway
-            InjectTestAlertSubscription(window);
-        }
+            var alertManagerProperty = typeof(Microsoft.Maui.Controls.Window).GetProperty("AlertManager",
+                BindingFlags.NonPublic | BindingFlags.Instance);
+            if (alertManagerProperty == null)
+                throw new InvalidOperationException("Could not find AlertManager property on Window");
 
-        void InjectTestAlertSubscription(Microsoft.Maui.Controls.Window window)
-        {
-            try {
-                // Access Window.AlertManager using reflection
-                var windowType = typeof(Microsoft.Maui.Controls.Window);
-                var alertManagerProperty = windowType.GetProperty("AlertManager",
-                    BindingFlags.NonPublic | BindingFlags.Instance);
-
-                if (alertManagerProperty == null)
-                    throw new InvalidOperationException("Could not find AlertManager property on Window");
-
-                var alertManager = alertManagerProperty.GetValue(window);
-                if (alertManager == null)
-                    throw new InvalidOperationException("AlertManager is null");
-
-                // Get the _subscription field
-                var alertManagerType = alertManager.GetType();
-                var subscriptionField = alertManagerType.GetField("_subscription",
-                    BindingFlags.NonPublic | BindingFlags.Instance);
-
-                if (subscriptionField == null)
-                    throw new InvalidOperationException("Could not find _subscription field in AlertManager");
-
-                // Get the existing platform subscription (might be null in headless tests)
-                var existingSubscription = subscriptionField.GetValue(alertManager);
-
-                // Create our test subscription that wraps the platform one
-                var testSubscription = TestAlertSubscription.Create(this, existingSubscription);
-
-                // Inject our wrapped subscription
-                subscriptionField.SetValue(alertManager, testSubscription);
-            } catch (Exception ex) {
-                throw new InvalidOperationException($"Failed to install test alert subscription: {ex.Message}", ex);
-            }
+            alertManagerProperty.SetValue(window, new TestAlertManager(this));
         }
 
         internal void RegisterPopup(Popup popup)

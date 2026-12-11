@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-   <TargetFramework>net10.0</TargetFramework>
+   <TargetFramework>net11.0</TargetFramework>
 	<RootNamespace>QuickTest</RootNamespace>
 	<ImplicitUsings>disable</ImplicitUsings>
 	<Nullable>disable</Nullable>
@@ -9,7 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NUnit" Version="4.6.1" />
-    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.40"/>
-    <PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.40"/>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20"/>
   </ItemGroup>
 </Project>
